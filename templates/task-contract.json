@@ -1,0 +1,27 @@
+{
+  "$schema": "./task-contract.schema.json",
+  "task_id": "TASK-001",
+  "objective": "Describe the exact engineering goal and expected behavior.",
+  "mode": "implement",
+  "risk_profile": "balanced",
+  "allowed_write_scope": [
+    "src/**",
+    "tests/**"
+  ],
+  "selected_skills": [
+    "devfortress",
+    "software-architect",
+    "testing-engineer"
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "description": "Primary behavior works and passes automated unit/integration tests.",
+      "validator": "python scripts/devfortress.py verify --root ."
+    }
+  ],
+  "security_gate": {
+    "audit_required": true,
+    "allow_open_critical_high": false
+  }
+}

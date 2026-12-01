@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DevFortress Task Contract",
+  "type": "object",
+  "required": [
+    "task_id",
+    "objective",
+    "mode",
+    "risk_profile",
+    "allowed_write_scope",
+    "selected_skills",
+    "acceptance_criteria"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "mode": { "type": "string", "enum": ["research", "plan", "review", "security-review", "implement", "debug", "migration"] },
+    "risk_profile": { "type": "string", "enum": ["eco", "balanced", "deep"] },
+    "allowed_write_scope": { "type": "array", "items": { "type": "string" } },
+    "selected_skills": { "type": "array", "items": { "type": "string" } },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "validator"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "validator": { "type": "string" }
+        }
+      }
+    },
+    "security_gate": {
+      "type": "object",
+      "properties": {
+        "audit_required": { "type": "boolean" },
+        "allow_open_critical_high": { "type": "boolean" }
+      }
+    }
+  }
+}
